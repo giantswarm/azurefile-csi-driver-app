@@ -283,3 +283,8 @@ test:
   image:
     name: giantswarm/alpine-testing
     tag: 0.1.1
+
+ciliumNetworkPolicy:
+  enabled: true
+  egress: []
+  ingress: []
