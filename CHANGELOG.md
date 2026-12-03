@@ -7,6 +7,10 @@ and this project's packages adheres to [Semantic Versioning](http://semver.org/s
 
 ## [Unreleased]
 
+### Changed
+
+- Narrow the snapshot controller network policy to the kube-apiserver, with a CiliumNetworkPolicy by default and a NetworkPolicy fallback.
+
 ## [2.1.1] - 2026-11-12
 
 ### Changed

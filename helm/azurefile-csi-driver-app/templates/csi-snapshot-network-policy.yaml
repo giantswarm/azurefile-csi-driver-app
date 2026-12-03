@@ -1,4 +1,50 @@
-{{- if .Values.snapshot.enabled -}}
+{{- if .Values.snapshot.enabled }}
+{{- $needsDNS := not (has .Release.Namespace (list "kube-system" "giantswarm")) }}
+{{- if .Values.ciliumNetworkPolicy.enabled }}
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: {{ .Values.snapshot.snapshotController.name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ .Values.snapshot.snapshotController.name }}
+    {{- include "azurefile.labels" . | nindent 4 }}
+spec:
+  endpointSelector:
+    matchLabels:
+      app: {{ .Values.snapshot.snapshotController.name }}
+      {{- include "azurefile.selectorLabels" . | nindent 6 }}
+  egress:
+  {{- with .Values.ciliumNetworkPolicy.egress }}
+    {{- toYaml . | nindent 4 }}
+  {{- else }}
+    # Watches VolumeSnapshot objects and creates VolumeSnapshotContents; the CSI sidecars call the cloud API.
+    - toEntities:
+        - kube-apiserver
+    {{- if $needsDNS }}
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: coredns
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: k8s-dns-node-cache
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: ANY
+            - port: "1053"
+              protocol: ANY
+    {{- end }}
+  {{- end }}
+  ingress:
+  {{- with .Values.ciliumNetworkPolicy.ingress }}
+    {{- toYaml . | nindent 4 }}
+  {{- else }}
+    # Serves no metrics or webhooks, so nothing connects to it.
+    - {}
+  {{- end }}
+{{- else }}
 kind: NetworkPolicy
 apiVersion: networking.k8s.io/v1
 metadata:
@@ -10,10 +56,27 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app: {{ .Values.snapshot.snapshotController.name}}
+      app: {{ .Values.snapshot.snapshotController.name }}
       {{- include "azurefile.selectorLabels" . | nindent 6 }}
-  egress:
-  - {}
   policyTypes:
+  - Ingress
   - Egress
-{{ end }}
+  egress:
+  - ports:
+    - port: 443
+      protocol: TCP
+    - port: 6443
+      protocol: TCP
+  {{- if $needsDNS }}
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    - port: 1053
+      protocol: UDP
+    - port: 1053
+      protocol: TCP
+  {{- end }}
+{{- end }}
+{{- end }}
