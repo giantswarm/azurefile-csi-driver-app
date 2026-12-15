@@ -7,6 +7,10 @@ and this project's packages adheres to [Semantic Versioning](http://semver.org/s
 
 ## [Unreleased]
 
+### Fixed
+
+- Grant the controller's `csi-provisioner` permission to watch and update `volumesnapshots`, and its `csi-resizer` permission to read `volumeattributesclasses`, as the current sidecar versions require.
+
 ## [2.1.1] - 2026-11-12
 
 ### Changed
