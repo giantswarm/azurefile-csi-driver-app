@@ -7,6 +7,8 @@ and this project's packages adheres to [Semantic Versioning](http://semver.org/s
 
 ## [Unreleased]
 
+## [2.1.2] - 2026-12-15
+
 ### Fixed
 
 - Grant the controller's `csi-provisioner` permission to watch and update `volumesnapshots`, and its `csi-resizer` permission to read `volumeattributesclasses`, as the current sidecar versions require.
@@ -124,7 +126,8 @@ and this project's packages adheres to [Semantic Versioning](http://semver.org/s
 
 - Initial release with upstream version 1.20.
 
-[Unreleased]: https://github.com/giantswarm/azurefile-csi-driver-app/compare/v2.1.1...HEAD
+[Unreleased]: https://github.com/giantswarm/azurefile-csi-driver-app/compare/v2.1.2...HEAD
+[2.1.2]: https://github.com/giantswarm/azurefile-csi-driver-app/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/giantswarm/azurefile-csi-driver-app/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/giantswarm/azurefile-csi-driver-app/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/giantswarm/azurefile-csi-driver-app/compare/v1.32.5...v2.0.0
