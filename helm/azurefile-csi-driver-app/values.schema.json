@@ -61,7 +61,26 @@
         },
         "test": {
             "type": "object"
+        },
+        "ciliumNetworkPolicy": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "egress": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "ingress": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
         }
     }
 }
-
